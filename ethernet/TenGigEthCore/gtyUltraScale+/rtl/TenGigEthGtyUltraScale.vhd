@@ -111,6 +111,7 @@ architecture mapping of TenGigEthGtyUltraScale is
       gt_txbufstatus_0                    : out std_logic_vector(1 downto 0);
       gt_txdiffctrl_0                     : in  std_logic_vector(4 downto 0);
       gt_txinhibit_0                      : in  std_logic;
+      gt_txelecidle_0                     : in  std_logic;
       gt_txlatclk_0                       : in  std_logic;
       gt_txmaincursor_0                   : in  std_logic_vector(6 downto 0);
       gt_txpcsreset_0                     : in  std_logic;
@@ -122,6 +123,7 @@ architecture mapping of TenGigEthGtyUltraScale is
       gt_txprecursor_0                    : in  std_logic_vector(4 downto 0);
       rxrecclkout_0                       : out std_logic;
       gt_drpclk_0                         : in  std_logic;
+      gt_drprst_0                         : in  std_logic;
       gt_drpdo_0                          : out std_logic_vector(15 downto 0);
       gt_drprdy_0                         : out std_logic;
       gt_drpen_0                          : in  std_logic;
@@ -297,6 +299,7 @@ begin
       rx_reset_0                          => coreRst,
       rx_serdes_reset_0                   => coreRst,
       sys_reset                           => coreRst,
+      gt_drprst_0                         => coreRst,
       -- Quad PLL Interface
       qpll0clk_in(0)                      => qplloutclk(0),
       qpll0refclk_in(0)                   => qplloutrefclk(0),
@@ -320,6 +323,7 @@ begin
       txoutclksel_in_0                    => "101",
       rxoutclksel_in_0                    => "101",
       gt_loopback_in_0                    => (others => '0'),
+      gt_txelecidle_0                     => '0',
       ctl_rx_test_pattern_0               => '0',
       ctl_rx_data_pattern_select_0        => '0',
       ctl_rx_test_pattern_enable_0        => '0',
